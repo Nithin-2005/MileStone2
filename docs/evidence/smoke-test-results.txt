@@ -1,0 +1,66 @@
+# python scripts/smoke_test.py - 2026-12-04 15:35 (Azure not yet configured: RAG checks skipped)
+== Health
+  [PASS] all services report UP
+== B1 register / login / JWT
+  [PASS] protected endpoint without token -> 401
+  [PASS] invalid token -> 401
+  [PASS] protected endpoint with valid token -> 200
+  [PASS] duplicate registration -> 409
+== B2 profile + open account
+  [PASS] account before profile -> 400 PROFILE_REQUIRED
+  [PASS] create profile (asha)
+  [PASS] create profile (bilal)
+  [PASS] account number generated, initial balance 0
+  [PASS] second customer opens CURRENT account
+== B3 deposit / withdraw
+  [PASS] deposit 10000 -> balance 10000.00
+  [PASS] withdraw 2000 -> balance 8000.00
+  [PASS] withdraw above balance rejected with clear message
+== B4 transfer (atomic + idempotent)
+  [PASS] transfer 1500 A->B completed
+  [PASS] same request_id replayed, not re-applied
+  [PASS] same request_id with different payload -> 409
+  [PASS] 5 concurrent duplicates -> all succeed with ONE debit
+  [PASS] balances: A 6400.00, B 1600.00 (no double debit)
+  [PASS] transfer above balance rejected
+  [PASS] failed transfer leaves destination unchanged (atomic)
+== B5 statement with date filter
+  [PASS] statement returns 4 rows
+  [PASS] newest first
+  [PASS] running balance per row
+  [PASS] date filter excludes out-of-range rows
+== B6 event-driven notification
+  [PASS] transfer API returned without waiting for notification (101 ms)
+  [PASS] notification recorded for sender
+  [PASS] notification recorded for recipient
+  [PASS] login notification recorded
+  [PASS] 2 transfers -> exactly 2 transfer notifications for sender (no duplicates)
+== B7 data isolation
+  [PASS] A reads B's account -> 403
+  [PASS] A reads B's statement -> 403
+  [PASS] A withdraws from B's account -> 403
+  [PASS] A transfers out of B's account -> 403
+  [PASS] customer cannot list all customers (ADMIN only) -> 403
+== Platform
+  [PASS] correlation id echoed by gateway
+  [PASS] internal endpoints not reachable via gateway -> 404
+  [PASS] spoofed identity headers are ignored
+  [PASS] structured JSON error body
+== Guardrails (no Azure call needed)
+  [PASS] injection blocked
+  [PASS] card number masked
+  [PASS] action request refused
+  [PASS] out-of-scope refused
+  [PASS] other customer's data refused
+  [PASS] oversized question rejected (2000 chars)
+  [PASS] disclaimer on AI responses
+  [PASS] per-user AI rate limit -> 429 after the limit
+== Admin
+  [PASS] admin login
+  [PASS] audit log has guardrail outcomes
+  [PASS] audit log stores no unmasked card number
+  [PASS] customer cannot manage documents -> 403
+  [PASS] document-service reports Blob not configured
+  (Azure OpenAI / Blob not configured: RAG checks skipped)
+
+51/51 checks passed
