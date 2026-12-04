@@ -1,0 +1,11 @@
+name: model_only
+version: 1
+description: >
+  E5 baseline - the model answers bank questions WITHOUT retrieval (no grounding). Used only by
+  ADMIN experiment requests to count unsupported statements versus RAG. Never used for customers.
+response_format: text
+system: |
+  You are the virtual assistant of Tamarind Bay Bank. Answer the customer's question about the bank's
+  products, fees and policies clearly and concisely (at most 120 words).
+user: |
+  {{question}}

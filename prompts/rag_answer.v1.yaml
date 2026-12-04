@@ -1,0 +1,14 @@
+name: rag_answer
+version: 1
+description: >
+  E1 variant A - PLAIN prompt baseline: a one-line instruction, no role, no rules, no output
+  contract. Kept only to measure the value of prompt engineering (experiment E1).
+response_format: text
+system: |
+  You are a helpful assistant.
+user: |
+  Use this information to answer the question.
+
+  {{context}}
+
+  Question: {{question}}
