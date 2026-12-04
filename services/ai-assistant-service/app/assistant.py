@@ -315,7 +315,7 @@ class Assistant:
                 except (ValueError, ValidationError):
                     parsed = None
         extra = {"retrieval": retrieval, "validation": validation,
-                 "model": {"chat_deployment": s.chat_deployment, **params}}
+                 "model": {"chat_deployment": s.chat_deployment, **params, "sampling_params_applied": self.llm.sampling_supported}}
         if debug:
             extra["debug"] = debug
 
@@ -349,7 +349,7 @@ class Assistant:
         result = self.llm.chat(tpl.messages(question=ctx.masked_question), **params, json_mode=tpl.json_mode,
                                purpose="model_only", usage=ctx.usage)
         return self._finish(ctx, "answered_model_only", "EXPERIMENT_NO_RAG", result.content or "",
-                            {"model": {"chat_deployment": self.s.chat_deployment, **params}})
+                            {"model": {"chat_deployment": self.s.chat_deployment, **params, "sampling_params_applied": self.llm.sampling_supported}})
 
     # ------------------------------------------------------------------ /ai/explain-transactions
     def explain(self, req: ExplainRequest, user: CurrentUser) -> dict:
@@ -397,7 +397,7 @@ class Assistant:
         except LLMError as exc:
             self._finish(ctx, "error", f"ERROR_{exc.code}", "")
             raise ApiError(exc.status_code, exc.code, exc.message)
-        extra = {"tool_calls": ctx.tool_calls, "model": {"chat_deployment": s.chat_deployment, **params}}
+        extra = {"tool_calls": ctx.tool_calls, "model": {"chat_deployment": s.chat_deployment, **params, "sampling_params_applied": self.llm.sampling_supported}}
         if not answer:
             return self._finish(ctx, "escalated", "ESCALATED_NO_ANSWER",
                                 self._escalate(ctx, "tool loop did not produce an answer"), extra)

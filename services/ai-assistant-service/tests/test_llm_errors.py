@@ -120,3 +120,21 @@ def test_embeddings_can_use_a_separate_azure_resource():
                                    embedding_api_key="k2"))
     assert other.embed_client is not other.client
     assert "emb-sweden" in str(other.embed_client.base_url)
+
+
+def unsupported(param, code="unsupported_parameter"):
+    return openai.BadRequestError(f"Unsupported {param}", response=httpx.Response(400, request=REQ),
+                                  body={"code": code, "param": param, "message": f"'{param}' is not supported"})
+
+
+def test_reasoning_model_parameters_are_adapted_once():
+    client = FakeClient([unsupported("max_tokens"), unsupported("temperature", "unsupported_value"),
+                         chat_response("ok"), chat_response("again")])
+    llm = AzureLLM(make_settings(), client=client, sleep=lambda _: None)
+    assert call(llm).content == "ok"
+    sent = client.completions.calls[-1]
+    assert "max_tokens" not in sent and sent["max_completion_tokens"] == 50
+    assert "temperature" not in sent and "top_p" not in sent
+    assert llm.sampling_supported is False
+    call(llm)                                      # learned: next call needs no adaptation round-trips
+    assert len(client.completions.calls) == 4

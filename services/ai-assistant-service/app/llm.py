@@ -39,6 +39,12 @@ class LLMUnavailableError(LLMError):
     pass
 
 
+class UnsupportedParameter(Exception):
+    def __init__(self, param: str):
+        super().__init__(param)
+        self.param = param
+
+
 @dataclass
 class Usage:
     prompt_tokens: int = 0
@@ -114,6 +120,9 @@ class AzureLLM:
         self._client = client
         self._embed_client = None
         self._sleep = sleep
+        # learned on the first rejected call; reasoning models need max_completion_tokens and
+        # only accept the default temperature/top_p
+        self._compat = {"token_param": "max_tokens", "sampling": True}
 
     @property
     def client(self):
@@ -154,6 +163,10 @@ class AzureLLM:
                 if is_content_filter_error(exc):
                     log_event(log, "content_filter_prompt", logging.WARNING, purpose=purpose)
                     raise ContentFilteredError("prompt")
+                param = getattr(exc, "param", None)
+                if getattr(exc, "code", None) in ("unsupported_parameter", "unsupported_value") and \
+                        param in ("max_tokens", "temperature", "top_p"):
+                    raise UnsupportedParameter(param)
                 log_event(log, "llm_bad_request", logging.ERROR, purpose=purpose, error=str(exc)[:300])
                 raise LLMError(502, "AI_BAD_REQUEST", "The AI service rejected the request.")
             except (openai.AuthenticationError, openai.PermissionDeniedError, openai.NotFoundError) as exc:
@@ -186,18 +199,41 @@ class AzureLLM:
                 self._sleep(delay)
 
     # ----------------------------------------------------------------- chat
-    def chat(self, messages: list[dict], *, temperature: float, top_p: float, max_tokens: int, purpose: str,
-             json_mode: bool = False, tools: Optional[list] = None, tool_choice: Any = None,
-             usage: Optional[Usage] = None) -> ChatResult:
-        kwargs: dict[str, Any] = {"model": self.s.chat_deployment, "messages": messages, "temperature": temperature,
-                                  "top_p": top_p, "max_tokens": max_tokens}
+    def _chat_kwargs(self, messages, temperature, top_p, max_tokens, json_mode, tools, tool_choice) -> dict:
+        kwargs: dict[str, Any] = {"model": self.s.chat_deployment, "messages": messages,
+                                  self._compat["token_param"]: max_tokens}
+        if self._compat["sampling"]:
+            kwargs.update(temperature=temperature, top_p=top_p)
         if json_mode:
             kwargs["response_format"] = {"type": "json_object"}
         if tools:
             kwargs["tools"] = tools
             kwargs["tool_choice"] = tool_choice or "auto"
+        return kwargs
+
+    @property
+    def sampling_supported(self) -> bool:
+        return self._compat["sampling"]
+
+    def chat(self, messages: list[dict], *, temperature: float, top_p: float, max_tokens: int, purpose: str,
+             json_mode: bool = False, tools: Optional[list] = None, tool_choice: Any = None,
+             usage: Optional[Usage] = None) -> ChatResult:
         started = time.perf_counter()
-        resp, attempts = self._with_retry(lambda: self.client.chat.completions.create(**kwargs), purpose)
+        while True:
+            kwargs = self._chat_kwargs(messages, temperature, top_p, max_tokens, json_mode, tools, tool_choice)
+            try:
+                resp, attempts = self._with_retry(lambda: self.client.chat.completions.create(**kwargs), purpose)
+                break
+            except UnsupportedParameter as exc:
+                # model-compatibility adaptation (e.g. reasoning models): remembered for later calls
+                if exc.param == "max_tokens" and self._compat["token_param"] == "max_tokens":
+                    self._compat["token_param"] = "max_completion_tokens"
+                elif exc.param in ("temperature", "top_p") and self._compat["sampling"]:
+                    self._compat["sampling"] = False
+                else:
+                    raise LLMError(502, "AI_BAD_REQUEST", f"The model does not support '{exc.param}'.")
+                log_event(log, "model_parameter_adapted", logging.WARNING, deployment=self.s.chat_deployment,
+                          unsupported=exc.param, compat=dict(self._compat))
         latency = round((time.perf_counter() - started) * 1000, 1)
         u = getattr(resp, "usage", None)
         pt, ct, tt = (u.prompt_tokens, u.completion_tokens, u.total_tokens) if u else (0, 0, 0)
@@ -208,7 +244,8 @@ class AzureLLM:
         choice = resp.choices[0]
         log_event(log, "llm_call", purpose=purpose, deployment=self.s.chat_deployment, prompt_tokens=pt,
                   completion_tokens=ct, total_tokens=tt, finish_reason=choice.finish_reason, latency_ms=latency,
-                  attempts=attempts, temperature=temperature, top_p=top_p, max_tokens=max_tokens)
+                  attempts=attempts, temperature=kwargs.get("temperature", "model default"),
+                  top_p=kwargs.get("top_p", "model default"), max_tokens=max_tokens)
         if choice.finish_reason == "content_filter":
             raise ContentFilteredError("response")
         return ChatResult(content=choice.message.content, finish_reason=choice.finish_reason,
