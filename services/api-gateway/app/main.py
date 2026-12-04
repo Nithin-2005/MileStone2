@@ -142,7 +142,17 @@ async def health_all():
 
 @app.get("/", include_in_schema=False)
 async def ui():
-    return FileResponse(STATIC_DIR / "index.html")
+    return FileResponse(STATIC_DIR / "index.html", headers={"Cache-Control": "no-cache"})
+
+
+ASSETS = {"app.js": "application/javascript", "app.css": "text/css"}
+
+
+@app.get("/assets/{name}", include_in_schema=False)
+async def assets(name: str):
+    if name not in ASSETS:
+        raise ApiError(404, "NOT_FOUND", "Asset not found.")
+    return FileResponse(STATIC_DIR / name, media_type=ASSETS[name], headers={"Cache-Control": "no-cache"})
 
 
 # --------------------------------------------------------------------------- reverse proxy
