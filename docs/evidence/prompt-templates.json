@@ -1,0 +1,62 @@
+{
+  "active": {
+    "policy_qa": "rag_answer.v3",
+    "transaction_explanation": "explain_transactions.v1"
+  },
+  "templates": [
+    {
+      "id": "explain_transactions.v1",
+      "name": "explain_transactions",
+      "version": "1",
+      "file": "explain_transactions.v1.yaml",
+      "description": "Plain-language explanation of the logged-in customer's own recent transactions using function calling (list_my_accounts, get_recent_transactions). Data reaches the model only through tools that the service scopes to the authenticated customer.",
+      "response_format": "text",
+      "few_shot_examples": 0
+    },
+    {
+      "id": "judge_unsupported.v1",
+      "name": "judge_unsupported",
+      "version": "1",
+      "file": "judge_unsupported.v1.yaml",
+      "description": "E5 evaluator (LLM-as-judge, temperature 0) - splits an answer into factual statements and counts those NOT supported by the reference documents.",
+      "response_format": "json",
+      "few_shot_examples": 0
+    },
+    {
+      "id": "model_only.v1",
+      "name": "model_only",
+      "version": "1",
+      "file": "model_only.v1.yaml",
+      "description": "E5 baseline - the model answers bank questions WITHOUT retrieval (no grounding). Used only by ADMIN experiment requests to count unsupported statements versus RAG. Never used for customers.",
+      "response_format": "text",
+      "few_shot_examples": 0
+    },
+    {
+      "id": "rag_answer.v1",
+      "name": "rag_answer",
+      "version": "1",
+      "file": "rag_answer.v1.yaml",
+      "description": "E1 variant A - PLAIN prompt baseline: a one-line instruction, no role, no rules, no output contract. Kept only to measure the value of prompt engineering (experiment E1).",
+      "response_format": "text",
+      "few_shot_examples": 0
+    },
+    {
+      "id": "rag_answer.v2",
+      "name": "rag_answer",
+      "version": "2",
+      "file": "rag_answer.v2.yaml",
+      "description": "E1 variant B - structured system prompt (role, tone, scope, refusal, grounding rule, JSON output contract) WITHOUT few-shot examples. Same output schema as v3.",
+      "response_format": "json",
+      "few_shot_examples": 0
+    },
+    {
+      "id": "rag_answer.v3",
+      "name": "rag_answer",
+      "version": "3",
+      "file": "rag_answer.v3.yaml",
+      "description": "PRODUCTION policy & product Q&A. Structured system prompt (role, tone, scope, refusal, grounding rule, output contract) + two few-shot examples (one answerable, one not found). Returns JSON validated against RagAnswer {answer, sources[], confidence, answer_found}.",
+      "response_format": "json",
+      "few_shot_examples": 2
+    }
+  ]
+}

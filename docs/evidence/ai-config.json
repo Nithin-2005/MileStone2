@@ -1,0 +1,41 @@
+{
+  "chat_deployment": "<chat-deployment-name>",
+  "embedding_deployment": "<embedding-deployment-name>",
+  "api_version": "2024-10-21",
+  "vector_db": "qdrant",
+  "collection": "bank_policies",
+  "blob_container": "bank-policies",
+  "rag": {
+    "chunk_size_tokens": 600,
+    "chunk_overlap_tokens": 80,
+    "top_k": 4,
+    "similarity_threshold": 0.45,
+    "context_token_budget": 3000
+  },
+  "generation": {
+    "policy_qa": {
+      "temperature": 0.1,
+      "top_p": 0.9,
+      "max_tokens": 500,
+      "prompt": "rag_answer.v3"
+    },
+    "transaction_explanation": {
+      "temperature": 0.3,
+      "top_p": 0.9,
+      "max_tokens": 600,
+      "prompt": "explain_transactions.v1"
+    }
+  },
+  "limits": {
+    "max_input_chars": 2000,
+    "max_input_tokens": 512,
+    "ai_rate_limit_per_minute": 10,
+    "escalation_confidence_threshold": 0.5
+  },
+  "pricing_usd_per_1m_tokens": {
+    "input": 0.15,
+    "output": 0.6,
+    "embedding": 0.02
+  },
+  "azure_openai_configured": false
+}

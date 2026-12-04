@@ -1,0 +1,57 @@
+{
+  "gateway": "UP",
+  "overall": "UP",
+  "services": {
+    "auth": {
+      "status": "UP",
+      "checks": {
+        "database": "up",
+        "message_broker": "connected"
+      }
+    },
+    "customer": {
+      "status": "UP",
+      "checks": {
+        "database": "up"
+      }
+    },
+    "account": {
+      "status": "UP",
+      "checks": {
+        "database": "up"
+      }
+    },
+    "transaction": {
+      "status": "UP",
+      "checks": {
+        "database": "up",
+        "outbox_relay": "running",
+        "outbox_pending": 0
+      }
+    },
+    "notification": {
+      "status": "UP",
+      "checks": {
+        "database": "up",
+        "consumer": "connected",
+        "events_consumed": 10
+      }
+    },
+    "document": {
+      "status": "UP",
+      "checks": {
+        "azure_blob_storage": "not_configured",
+        "container": "bank-policies"
+      }
+    },
+    "ai": {
+      "status": "UP",
+      "checks": {
+        "audit_database": "up",
+        "vector_db": "up",
+        "azure_openai": "not_configured",
+        "prompt_templates": 6
+      }
+    }
+  }
+}

@@ -1,0 +1,24 @@
+Tamarind Bay Bank Ltd.
+Customer Privacy Policy (version 5.0, effective 1 January 2026)
+
+1. Information we collect
+Identity and KYC details, contact details, account and transaction data, device and log data when you use our mobile app, and conversations with our AI assistant (stored with personal data masked).
+
+2. Why we use it
+To open and operate your accounts, process payments, prevent fraud, meet legal and regulatory obligations, and - only with your consent - to send you offers.
+
+3. Who we share it with
+Credit information companies, regulators and law-enforcement agencies when required by law, card networks and payment systems to process your transactions, and service providers bound by confidentiality contracts. We never sell your personal data.
+4. How long we keep it
+KYC documents and transaction records are kept for 8 years after the account is closed, or longer if the law requires.
+AI assistant conversations are stored with personal data masked and retained for 90 days for quality and audit purposes.
+
+5. Your choices and rights
+You can opt out of marketing messages at any time in the mobile app (Profile > Communication preferences) or at a branch; the change takes effect within 7 working days.
+You can ask to access or correct your personal data. We reply to such requests within 30 days.
+
+6. Security
+Data is encrypted in transit and at rest, and access is limited to authorised staff. If a personal-data breach occurs, we notify the relevant authorities within 72 hours and inform affected customers without undue delay.
+
+7. Contact
+Data Protection Officer, Tamarind Bay Bank Ltd., email dpo@tamarindbay.example.

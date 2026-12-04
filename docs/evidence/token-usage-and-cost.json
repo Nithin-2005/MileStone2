@@ -1,0 +1,29 @@
+{
+  "pricing_usd_per_1m_tokens": {
+    "input": 0.15,
+    "output": 0.6,
+    "embedding": 0.02
+  },
+  "per_endpoint": {
+    "/ai/chat": {
+      "requests": 36,
+      "requests_that_called_the_model": 0,
+      "prompt_tokens": 0,
+      "completion_tokens": 0,
+      "total_tokens": 0,
+      "embedding_tokens": 0,
+      "total_cost_usd": 0.0,
+      "avg_prompt_tokens": 0.0,
+      "avg_completion_tokens": 0.0,
+      "estimated_cost_per_1000_questions_usd": 0.0
+    }
+  },
+  "guardrail_outcomes": {
+    "RATE_LIMITED": 4,
+    "BLOCKED_INJECTION": 2,
+    "REFUSED_OUT_OF_SCOPE": 24,
+    "REFUSED_DATA_ACCESS": 2,
+    "REFUSED_ACTION": 2,
+    "INPUT_TOO_LONG": 2
+  }
+}
