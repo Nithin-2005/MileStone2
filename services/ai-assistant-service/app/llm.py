@@ -112,6 +112,7 @@ class AzureLLM:
     def __init__(self, s: Settings, client: Any = None, sleep: Callable[[float], None] = time.sleep):
         self.s = s
         self._client = client
+        self._embed_client = None
         self._sleep = sleep
 
     @property
@@ -124,6 +125,19 @@ class AzureLLM:
                                               api_version=self.s.azure_api_version, max_retries=0,
                                               timeout=self.s.llm_timeout_seconds)
         return self._client
+
+    @property
+    def embed_client(self):
+        """Embeddings may live in a second Azure OpenAI resource (e.g. another region);
+        falls back to the chat resource when AZURE_OPENAI_EMBEDDING_ENDPOINT is not set."""
+        if not self.s.embedding_endpoint:
+            return self.client
+        if self._embed_client is None:
+            self._embed_client = openai.AzureOpenAI(
+                azure_endpoint=self.s.embedding_endpoint, api_key=self.s.embedding_api_key or self.s.azure_api_key,
+                api_version=self.s.embedding_api_version or self.s.azure_api_version, max_retries=0,
+                timeout=self.s.llm_timeout_seconds)
+        return self._embed_client
 
     # ----------------------------------------------------------------- retry policy
     def _backoff(self, attempt: int) -> float:
@@ -210,7 +224,7 @@ class AzureLLM:
             chunk = texts[i:i + batch]
             started = time.perf_counter()
             resp, attempts = self._with_retry(
-                lambda: self.client.embeddings.create(model=self.s.embedding_deployment, input=chunk), purpose)
+                lambda: self.embed_client.embeddings.create(model=self.s.embedding_deployment, input=chunk), purpose)
             tokens = getattr(getattr(resp, "usage", None), "total_tokens", 0) or 0
             if usage is not None:
                 usage.add_embedding(tokens)

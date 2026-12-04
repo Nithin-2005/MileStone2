@@ -111,3 +111,12 @@ def test_parameters_are_passed_to_azure():
     sent = client.completions.calls[0]
     assert sent["model"] == "chat-test" and sent["temperature"] == 0.0 and sent["top_p"] == 0.5
     assert sent["max_tokens"] == 77 and sent["response_format"] == {"type": "json_object"}
+
+
+def test_embeddings_can_use_a_separate_azure_resource():
+    same = AzureLLM(make_settings())
+    assert same.embed_client is same.client  # default: one resource for chat + embeddings
+    other = AzureLLM(make_settings(embedding_endpoint="https://emb-sweden.openai.azure.com/",
+                                   embedding_api_key="k2"))
+    assert other.embed_client is not other.client
+    assert "emb-sweden" in str(other.embed_client.base_url)

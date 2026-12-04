@@ -27,6 +27,11 @@ class Settings:
     azure_api_version: str = _s("AZURE_OPENAI_API_VERSION", "2024-10-21")
     chat_deployment: str = _s("AZURE_OPENAI_CHAT_DEPLOYMENT")
     embedding_deployment: str = _s("AZURE_OPENAI_EMBEDDING_DEPLOYMENT")
+    # optional: embedding deployment in a SECOND Azure OpenAI resource (e.g. another region).
+    # Empty = same resource as the chat deployment.
+    embedding_endpoint: str = _s("AZURE_OPENAI_EMBEDDING_ENDPOINT")
+    embedding_api_key: str = _s("AZURE_OPENAI_EMBEDDING_API_KEY")
+    embedding_api_version: str = _s("AZURE_OPENAI_EMBEDDING_API_VERSION")
 
     # dependencies
     document_service_url: str = _s("DOCUMENT_SERVICE_URL", "http://document-service:8000")
