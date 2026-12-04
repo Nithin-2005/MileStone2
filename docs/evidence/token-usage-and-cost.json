@@ -15,7 +15,8 @@
       "total_cost_usd": 0.027934,
       "avg_prompt_tokens": 136.1,
       "avg_completion_tokens": 4.9,
-      "estimated_cost_per_1000_questions_usd": 0.2024
+      "estimated_cost_per_1000_questions_usd": 0.2024,
+      "estimated_cost_per_1000_model_answered_questions_usd": 2.5394
     },
     "/ai/explain-transactions": {
       "requests": 4,
@@ -27,7 +28,8 @@
       "total_cost_usd": 0.017697,
       "avg_prompt_tokens": 1341.0,
       "avg_completion_tokens": 167.5,
-      "estimated_cost_per_1000_questions_usd": 4.4242
+      "estimated_cost_per_1000_questions_usd": 4.4242,
+      "estimated_cost_per_1000_model_answered_questions_usd": 5.8989
     }
   },
   "guardrail_outcomes": {

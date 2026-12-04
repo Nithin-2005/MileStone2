@@ -123,7 +123,9 @@ def usage_summary(price: dict) -> dict:
             "embedding_tokens": int(et or 0), "total_cost_usd": round(cost, 6),
             "avg_prompt_tokens": round((pt or 0) / n, 1) if n else 0,
             "avg_completion_tokens": round((ct or 0) / n, 1) if n else 0,
-            "estimated_cost_per_1000_questions_usd": round(cost / n * 1000, 4) if n else 0}
+            "estimated_cost_per_1000_questions_usd": round(cost / n * 1000, 4) if n else 0,
+            "estimated_cost_per_1000_model_answered_questions_usd":
+                round(cost / model_calls * 1000, 4) if model_calls else 0}
     return {"pricing_usd_per_1m_tokens": price, "per_endpoint": per_endpoint,
             "guardrail_outcomes": {o: c for o, c in outcomes}}
 

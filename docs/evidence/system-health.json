@@ -34,7 +34,7 @@
       "checks": {
         "database": "up",
         "consumer": "connected",
-        "events_consumed": 42
+        "events_consumed": 44
       }
     },
     "document": {
