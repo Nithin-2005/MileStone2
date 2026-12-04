@@ -222,6 +222,7 @@ async function route() {
   if (!nav.some(n => n.id === id)) { id = nav[0].id; history.replaceState(null, '', '#/' + id); }
   $$('.nav a[data-route]').forEach(a => a.classList.toggle('active', a.dataset.route === id));
   stopTimers();
+  closeModals();
   $('#view').innerHTML = '<div class="card empty">Loading…</div>';
   try { await VIEWS[id](params); } catch (e) { fail(e); $('#view').innerHTML = `<div class="card callout bad">${esc(e.message)}</div>`; }
 }
@@ -234,6 +235,8 @@ async function boot() {
   await route();
 }
 window.addEventListener('hashchange', route);
+function closeModals() { $$('.modal-bg').forEach(m => m.remove()); }
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModals(); });
 
 // ------------------------------------------------------------------ live updates
 function startLive() {
