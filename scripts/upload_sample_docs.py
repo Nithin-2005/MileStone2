@@ -60,7 +60,14 @@ def main() -> int:
             return 1
     status, report = request("POST", "/ai/ingest", token, b"{}")
     print("ingestion:", status)
-    print(json.dumps(report, indent=2)[:3000])
+    if status != 200:
+        print(json.dumps(report, indent=2))
+        return 1
+    for d in report["documents"]:
+        print(f"  {d.get('document', d.get('blob_path'))}: {d['status']} pages={d.get('pages', '-')} "
+              f"chunks={d.get('chunks', '-')}" + (f" error={d['error']}" if d.get("error") else ""))
+    print(f"chunks added {report['chunks_added']}, total in collection {report['total_points_in_collection']}, "
+          f"embedding tokens {report['embedding_usage']['embedding_tokens']}")
     return 0 if status == 200 else 1
 
 

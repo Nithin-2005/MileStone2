@@ -21,7 +21,7 @@ from qdrant_client.http import models as qm
 from .chunking import chunk_pages, extract_pages
 from .config import Settings
 from .core import ApiError, internal_request, log_event, raise_for_upstream
-from .llm import AzureLLM, Usage
+from .llm import AzureLLM, LLMError, Usage
 from .vectorstore import VectorStore
 
 log = logging.getLogger("ingestion")
@@ -94,6 +94,11 @@ def run_ingestion(s: Settings, llm: AzureLLM, store: VectorStore, *, collection:
                       chunks=len(points), old_chunks_removed=deleted, chunk_tokens=entry["tokens"])
         except ApiError:
             raise
+        except LLMError as exc:
+            if exc.code in ("AI_NOT_CONFIGURED", "AI_CONFIG_ERROR"):
+                raise  # a configuration problem affects every document: stop with a clear error
+            entry.update(status="failed", error=exc.message)
+            log_event(log, "ingest_failed", logging.ERROR, blob_path=blob_path, error=exc.message)
         except Exception as exc:  # noqa: BLE001 - one bad file must not stop the run
             entry.update(status="failed", error=str(exc)[:300])
             log_event(log, "ingest_failed", logging.ERROR, blob_path=blob_path, error=str(exc)[:300])
