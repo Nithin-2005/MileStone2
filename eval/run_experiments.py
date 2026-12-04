@@ -420,6 +420,7 @@ def main() -> int:
     ap.add_argument("--repeats", type=int, default=5)
     ap.add_argument("--threshold", type=float, help="skip E6 and use this similarity threshold")
     args = ap.parse_args()
+    sys.stdout.reconfigure(line_buffering=True)  # progress visible when output is redirected
     RESULTS.mkdir(parents=True, exist_ok=True)
     admin = login(args.base, args.admin_email, args.admin_password, pace=0.4)
     config = admin.call("GET", "/ai/config")

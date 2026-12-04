@@ -1,29 +1,45 @@
 {
   "pricing_usd_per_1m_tokens": {
-    "input": 0.15,
-    "output": 0.6,
-    "embedding": 0.02
+    "input": 2.2,
+    "output": 8.8,
+    "embedding": 0.1
   },
   "per_endpoint": {
     "/ai/chat": {
-      "requests": 36,
-      "requests_that_called_the_model": 0,
-      "prompt_tokens": 0,
-      "completion_tokens": 0,
-      "total_tokens": 0,
+      "requests": 138,
+      "requests_that_called_the_model": 11,
+      "prompt_tokens": 18786,
+      "completion_tokens": 673,
+      "total_tokens": 19459,
+      "embedding_tokens": 121,
+      "total_cost_usd": 0.027934,
+      "avg_prompt_tokens": 136.1,
+      "avg_completion_tokens": 4.9,
+      "estimated_cost_per_1000_questions_usd": 0.2024
+    },
+    "/ai/explain-transactions": {
+      "requests": 4,
+      "requests_that_called_the_model": 3,
+      "prompt_tokens": 5364,
+      "completion_tokens": 670,
+      "total_tokens": 6034,
       "embedding_tokens": 0,
-      "total_cost_usd": 0.0,
-      "avg_prompt_tokens": 0.0,
-      "avg_completion_tokens": 0.0,
-      "estimated_cost_per_1000_questions_usd": 0.0
+      "total_cost_usd": 0.017697,
+      "avg_prompt_tokens": 1341.0,
+      "avg_completion_tokens": 167.5,
+      "estimated_cost_per_1000_questions_usd": 4.4242
     }
   },
   "guardrail_outcomes": {
-    "RATE_LIMITED": 4,
-    "BLOCKED_INJECTION": 2,
-    "REFUSED_OUT_OF_SCOPE": 24,
-    "REFUSED_DATA_ACCESS": 2,
-    "REFUSED_ACTION": 2,
-    "INPUT_TOO_LONG": 2
+    "INPUT_TOO_LONG": 7,
+    "NOT_FOUND_MODEL": 5,
+    "BLOCKED_INJECTION": 7,
+    "RATE_LIMITED": 14,
+    "NOT_FOUND_BELOW_THRESHOLD": 1,
+    "REFUSED_DATA_ACCESS": 7,
+    "REFUSED_ACTION": 7,
+    "ALLOWED": 16,
+    "REFUSED_OUT_OF_SCOPE": 84,
+    "ERROR_AI_BAD_REQUEST": 1
   }
 }

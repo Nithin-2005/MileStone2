@@ -1,6 +1,30 @@
 {
   "collection": "bank_policies",
-  "exists": false,
-  "points": 0,
-  "documents": []
+  "exists": true,
+  "points": 11,
+  "status": "green",
+  "vector_size": 1536,
+  "distance": "Cosine",
+  "documents": [
+    {
+      "blob_path": "bank-policies/card-dispute-procedure.txt",
+      "chunks": 2
+    },
+    {
+      "blob_path": "bank-policies/fees-and-charges-schedule.pdf",
+      "chunks": 2
+    },
+    {
+      "blob_path": "bank-policies/loan-eligibility-policy.docx",
+      "chunks": 2
+    },
+    {
+      "blob_path": "bank-policies/privacy-policy.txt",
+      "chunks": 2
+    },
+    {
+      "blob_path": "bank-policies/savings-account-terms.pdf",
+      "chunks": 3
+    }
+  ]
 }

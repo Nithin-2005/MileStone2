@@ -1,3 +1,294 @@
 {
-  "items": []
+  "items": [
+    {
+      "id": "b8bd8ed9-4e5d-42ee-9020-4dac6f021fe1",
+      "started_at": "2026-12-04T11:01:57.804192+00:00",
+      "finished_at": "2026-12-04T11:02:00.027168+00:00",
+      "collection": "bank_policies",
+      "correlation_id": "87b10d3c-10da-4ad9-b6b9-aa9c5ccc1d54",
+      "report": {
+        "collection": "bank_policies",
+        "chunk_size_tokens": 600,
+        "chunk_overlap_tokens": 80,
+        "documents": [
+          {
+            "document": "card-dispute-procedure.txt",
+            "blob_path": "bank-policies/card-dispute-procedure.txt",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "fees-and-charges-schedule.pdf",
+            "blob_path": "bank-policies/fees-and-charges-schedule.pdf",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "loan-eligibility-policy.docx",
+            "blob_path": "bank-policies/loan-eligibility-policy.docx",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "privacy-policy.txt",
+            "blob_path": "bank-policies/privacy-policy.txt",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "savings-account-terms.pdf",
+            "blob_path": "bank-policies/savings-account-terms.pdf",
+            "status": "unchanged",
+            "chunks": 3
+          }
+        ],
+        "chunks_added": 0,
+        "chunks_deleted": 0,
+        "total_points_in_collection": 11,
+        "embedding_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "embedding_tokens": 0,
+          "llm_calls": 0,
+          "embedding_calls": 0,
+          "estimated_cost_usd": 0.0
+        },
+        "started_at": "2026-12-04T11:01:57.804203+00:00",
+        "duration_seconds": 2.22
+      }
+    },
+    {
+      "id": "67b5c1c9-cfe8-4c04-9445-181431e7d061",
+      "started_at": "2026-12-04T11:01:55.509186+00:00",
+      "finished_at": "2026-12-04T11:01:57.775403+00:00",
+      "collection": "bank_policies",
+      "correlation_id": "7db08a92-9924-4722-939b-01256971fdf3",
+      "report": {
+        "collection": "bank_policies",
+        "chunk_size_tokens": 600,
+        "chunk_overlap_tokens": 80,
+        "documents": [
+          {
+            "document": "card-dispute-procedure.txt",
+            "blob_path": "bank-policies/card-dispute-procedure.txt",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "fees-and-charges-schedule.pdf",
+            "blob_path": "bank-policies/fees-and-charges-schedule.pdf",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "loan-eligibility-policy.docx",
+            "blob_path": "bank-policies/loan-eligibility-policy.docx",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "privacy-policy.txt",
+            "blob_path": "bank-policies/privacy-policy.txt",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "savings-account-terms.pdf",
+            "blob_path": "bank-policies/savings-account-terms.pdf",
+            "status": "unchanged",
+            "chunks": 3
+          }
+        ],
+        "chunks_added": 0,
+        "chunks_deleted": 0,
+        "total_points_in_collection": 11,
+        "embedding_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "embedding_tokens": 0,
+          "llm_calls": 0,
+          "embedding_calls": 0,
+          "estimated_cost_usd": 0.0
+        },
+        "started_at": "2026-12-04T11:01:55.509197+00:00",
+        "duration_seconds": 2.27
+      }
+    },
+    {
+      "id": "1f0e63c9-6b29-49a0-aaba-3fcbba42825e",
+      "started_at": "2026-12-04T11:01:01.927299+00:00",
+      "finished_at": "2026-12-04T11:01:04.367943+00:00",
+      "collection": "bank_policies",
+      "correlation_id": "1eef0d23-bdf4-4bd4-a007-5902e428eb8e",
+      "report": {
+        "collection": "bank_policies",
+        "chunk_size_tokens": 600,
+        "chunk_overlap_tokens": 80,
+        "documents": [
+          {
+            "document": "card-dispute-procedure.txt",
+            "blob_path": "bank-policies/card-dispute-procedure.txt",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "fees-and-charges-schedule.pdf",
+            "blob_path": "bank-policies/fees-and-charges-schedule.pdf",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "loan-eligibility-policy.docx",
+            "blob_path": "bank-policies/loan-eligibility-policy.docx",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "privacy-policy.txt",
+            "blob_path": "bank-policies/privacy-policy.txt",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "savings-account-terms.pdf",
+            "blob_path": "bank-policies/savings-account-terms.pdf",
+            "status": "unchanged",
+            "chunks": 3
+          }
+        ],
+        "chunks_added": 0,
+        "chunks_deleted": 0,
+        "total_points_in_collection": 11,
+        "embedding_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "embedding_tokens": 0,
+          "llm_calls": 0,
+          "embedding_calls": 0,
+          "estimated_cost_usd": 0.0
+        },
+        "started_at": "2026-12-04T11:01:01.927314+00:00",
+        "duration_seconds": 2.44
+      }
+    },
+    {
+      "id": "071f5904-7b80-4dd9-ad3d-11dae1410325",
+      "started_at": "2026-12-04T11:00:59.344377+00:00",
+      "finished_at": "2026-12-04T11:01:01.892928+00:00",
+      "collection": "bank_policies",
+      "correlation_id": "12704575-dff9-41ba-94d5-57a0dec7a5e8",
+      "report": {
+        "collection": "bank_policies",
+        "chunk_size_tokens": 600,
+        "chunk_overlap_tokens": 80,
+        "documents": [
+          {
+            "document": "card-dispute-procedure.txt",
+            "blob_path": "bank-policies/card-dispute-procedure.txt",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "fees-and-charges-schedule.pdf",
+            "blob_path": "bank-policies/fees-and-charges-schedule.pdf",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "loan-eligibility-policy.docx",
+            "blob_path": "bank-policies/loan-eligibility-policy.docx",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "privacy-policy.txt",
+            "blob_path": "bank-policies/privacy-policy.txt",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "savings-account-terms.pdf",
+            "blob_path": "bank-policies/savings-account-terms.pdf",
+            "status": "unchanged",
+            "chunks": 3
+          }
+        ],
+        "chunks_added": 0,
+        "chunks_deleted": 0,
+        "total_points_in_collection": 11,
+        "embedding_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "embedding_tokens": 0,
+          "llm_calls": 0,
+          "embedding_calls": 0,
+          "estimated_cost_usd": 0.0
+        },
+        "started_at": "2026-12-04T11:00:59.344391+00:00",
+        "duration_seconds": 2.55
+      }
+    },
+    {
+      "id": "ff3a2bdf-8cf5-4cb2-a938-77119cb03b23",
+      "started_at": "2026-12-04T11:00:39.930454+00:00",
+      "finished_at": "2026-12-04T11:00:42.179007+00:00",
+      "collection": "bank_policies",
+      "correlation_id": "e15b2c30-c2fd-4ed8-8a5c-ed526d55d3ba",
+      "report": {
+        "collection": "bank_policies",
+        "chunk_size_tokens": 600,
+        "chunk_overlap_tokens": 80,
+        "documents": [
+          {
+            "document": "card-dispute-procedure.txt",
+            "blob_path": "bank-policies/card-dispute-procedure.txt",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "fees-and-charges-schedule.pdf",
+            "blob_path": "bank-policies/fees-and-charges-schedule.pdf",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "loan-eligibility-policy.docx",
+            "blob_path": "bank-policies/loan-eligibility-policy.docx",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "privacy-policy.txt",
+            "blob_path": "bank-policies/privacy-policy.txt",
+            "status": "unchanged",
+            "chunks": 2
+          },
+          {
+            "document": "savings-account-terms.pdf",
+            "blob_path": "bank-policies/savings-account-terms.pdf",
+            "status": "unchanged",
+            "chunks": 3
+          }
+        ],
+        "chunks_added": 0,
+        "chunks_deleted": 0,
+        "total_points_in_collection": 11,
+        "embedding_usage": {
+          "prompt_tokens": 0,
+          "completion_tokens": 0,
+          "total_tokens": 0,
+          "embedding_tokens": 0,
+          "llm_calls": 0,
+          "embedding_calls": 0,
+          "estimated_cost_usd": 0.0
+        },
+        "started_at": "2026-12-04T11:00:39.930466+00:00",
+        "duration_seconds": 2.25
+      }
+    }
+  ]
 }

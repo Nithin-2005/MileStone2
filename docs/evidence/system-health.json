@@ -34,13 +34,13 @@
       "checks": {
         "database": "up",
         "consumer": "connected",
-        "events_consumed": 10
+        "events_consumed": 42
       }
     },
     "document": {
       "status": "UP",
       "checks": {
-        "azure_blob_storage": "not_configured",
+        "azure_blob_storage": "up",
         "container": "bank-policies"
       }
     },
@@ -49,7 +49,7 @@
       "checks": {
         "audit_database": "up",
         "vector_db": "up",
-        "azure_openai": "not_configured",
+        "azure_openai": "configured",
         "prompt_templates": 6
       }
     }

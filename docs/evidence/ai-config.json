@@ -1,6 +1,6 @@
 {
-  "chat_deployment": "<chat-deployment-name>",
-  "embedding_deployment": "<embedding-deployment-name>",
+  "chat_deployment": "gpt-4.1",
+  "embedding_deployment": "text-embedding-ada-002",
   "api_version": "2024-10-21",
   "vector_db": "qdrant",
   "collection": "bank_policies",
@@ -9,7 +9,7 @@
     "chunk_size_tokens": 600,
     "chunk_overlap_tokens": 80,
     "top_k": 4,
-    "similarity_threshold": 0.45,
+    "similarity_threshold": 0.75,
     "context_token_budget": 3000
   },
   "generation": {
@@ -33,9 +33,9 @@
     "escalation_confidence_threshold": 0.5
   },
   "pricing_usd_per_1m_tokens": {
-    "input": 0.15,
-    "output": 0.6,
-    "embedding": 0.02
+    "input": 2.2,
+    "output": 8.8,
+    "embedding": 0.1
   },
-  "azure_openai_configured": false
+  "azure_openai_configured": true
 }
